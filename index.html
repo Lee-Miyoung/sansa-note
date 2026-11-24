@@ -22709,9 +22709,9 @@ img,picture,svg,canvas{
           </span>
           <span class="journey-card-preview" id="heroGuardianPreview" aria-hidden="true">
             <span class="journey-preview-badge">108 수호카드 미리보기</span>
-            <span class="journey-mini-card preview-left"><span class="journey-mini-card-fallback"><b>009</b><strong>수덕사</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/009.png?v=20261012static" alt="" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" loading="eager" decoding="async"></span>
-            <span class="journey-mini-card preview-center"><span class="journey-mini-card-fallback"><b>010</b><strong>백양사</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/010.png?v=20261012static" alt="" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" loading="eager" decoding="async"></span>
-            <span class="journey-mini-card preview-right"><span class="journey-mini-card-fallback"><b>016</b><strong>석굴암</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/016.png?v=20261012static" alt="" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" loading="eager" decoding="async"></span>
+            <span class="journey-mini-card preview-left"><span class="journey-mini-card-fallback"><b>009</b><strong>송광사</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/009.png?v=20261012static" alt="송광사 수호카드" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" loading="eager" decoding="async"></span>
+            <span class="journey-mini-card preview-center"><span class="journey-mini-card-fallback"><b>010</b><strong>수덕사</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/010.png?v=20261012static" alt="수덕사 수호카드" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" loading="eager" decoding="async"></span>
+            <span class="journey-mini-card preview-right"><span class="journey-mini-card-fallback"><b>016</b><strong>석굴암</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/016.png?v=20261012static" alt="석굴암 수호카드" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" loading="eager" decoding="async"></span>
           </span>
         </button>
 
@@ -30922,7 +30922,7 @@ function updateHero108Journey(){
 
     const preview=document.getElementById('heroGuardianPreview');
     if(preview){
-      const samples=[{number:9,name:'수덕사'},{number:10,name:'백양사'},{number:16,name:'석굴암'}];
+      const samples=[9,10,16].map(number=>({number,name:SANSA_GUARDIAN_108[number-1]}));
       const earned=guardianItems.filter(x=>x&&x.verified).slice(0,3);
       const source=earned.length?earned.map(x=>({number:x.number||x.i+1,name:x.name})):samples;
       const cls=['preview-left','preview-center','preview-right'];
@@ -30931,7 +30931,7 @@ function updateHero108Journey(){
         const no=String(item.number||idx+1).padStart(3,'0');
         const pos=cls[idx]||'preview-right';
         const label=escapeHtml(item.name||'수호카드');
-        return `<span class="journey-mini-card ${pos}"><span class="journey-mini-card-fallback"><b>${no}</b><strong>${label}</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/${no}.png?v=20261012hero6" alt="${label} 수호카드" loading="eager" decoding="async" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></span>`;
+        return `<span class="journey-mini-card ${pos}"><span class="journey-mini-card-fallback"><b>${no}</b><strong>${label}</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/${no}.png?v=20261124guardian1" alt="${label} 수호카드" loading="eager" decoding="async" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></span>`;
       }).join('');
     }
   }catch(e){console.warn('updateHero108Journey failed',e);}
@@ -37438,7 +37438,7 @@ function renderPilgrimRewardPreview(d){
     : (visited?'현장 인증하면 컬러로 열려요':'마지막은 현장 인증');
 
   const img=file
-    ? `<img src="./images/lotus-cards/${escapeAttr(file)}?v=20261012c" alt="${escapeAttr(d.name)} 수호카드" onerror="this.style.display='none'">`
+    ? `<img src="./images/lotus-cards/${escapeAttr(file)}?v=20261124guardian1" alt="${escapeAttr(d.name)} 수호카드" onerror="this.style.display='none'">`
     : `<span style="font-size:24px">🎴</span>`;
 
   const statusText=verifyCount
@@ -40522,7 +40522,7 @@ document.getElementById('todayTriviaOverlay')?.addEventListener('click',function
   function cardImage(item,mode){
     if(!item.asset || GUARDIAN_PENDING_REPLACEMENT.has(item.number)) return shadowArt(mode==='visited');
     const cls=mode==='visited'?'guardian-card-image guardian-gray':'guardian-card-image';
-    return `<img class="${cls}" src="./images/lotus-cards/${item.asset.file}?v=20261012c" alt="${escapeAttr(item.name)} 연꽃 수호 카드" loading="lazy" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='./images/lotus-cards/${item.asset.file}?retry=20261012d';return;}this.onerror=null;this.style.display='none';this.parentElement.classList.add('guardian-missing-image');this.parentElement.insertAdjacentHTML('beforeend','<div class=guardian-shadow-card><span class=guardian-shadow-monk></span><span class=guardian-shadow-lotus>🪷</span><span class=guardian-lock-mini>🔒</span></div>')">`;
+    return `<img class="${cls}" src="./images/lotus-cards/${item.asset.file}?v=20261124guardian1" alt="${escapeAttr(item.name)} 연꽃 수호 카드" loading="lazy" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='./images/lotus-cards/${item.asset.file}?retry=20261124guardian1retry';return;}this.onerror=null;this.style.display='none';this.parentElement.classList.add('guardian-missing-image');this.parentElement.insertAdjacentHTML('beforeend','<div class=guardian-shadow-card><span class=guardian-shadow-monk></span><span class=guardian-shadow-lotus>🪷</span><span class=guardian-lock-mini>🔒</span></div>')">`;
   }
   function shadowArt(visited){
     return `<div class="guardian-shadow-card ${visited?'visited-shadow':''}" aria-hidden="true"><span class="guardian-shadow-monk"></span><span class="guardian-shadow-lotus">🪷</span>${visited?'':'<span class="guardian-lock-mini">🔒</span>'}</div>`;
