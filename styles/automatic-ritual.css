@@ -89,3 +89,27 @@ html[data-monastery-compact=true] body #dharmaHallOverlay.hall-25d.ritual-timed 
 #dharmaHallOverlay.hall-25d .modal-head>div{flex:1;min-width:0;max-width:calc(100% - 52px)}
 #dharmaHallOverlay.hall-25d #hallTitle{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 #dharmaHallOverlay.hall-25d .modal-head>.close-x{flex:none}
+
+
+#dharmaHallOverlay #hallRecitationCaption {
+  position:absolute;
+  z-index:4;
+  inset:auto 12px clamp(12px,5%,28px);
+  width:fit-content;
+  max-width:calc(100% - 24px);
+  margin:0 auto;
+  padding:7px clamp(14px,5vw,28px);
+  border:1px solid #fff5d071;
+  border-radius:12px;
+  background:#251f17e8;
+  color:#fff7dc;
+  font-size:clamp(19px,5vw,32px);
+  font-weight:600;
+  line-height:1.45;
+  text-align:center;
+  word-break:keep-all;
+  pointer-events:none;
+}
+#dharmaHallOverlay.ritual-listening #hallStepTexts { padding-right:0; }
+#dharmaHallOverlay.ritual-listening #ritualOptional #ritualParticipate { min-height:44px; }
+#dharmaHallOverlay.ritual-listening #ritualActualActions { width:auto; font-size:12px; }
