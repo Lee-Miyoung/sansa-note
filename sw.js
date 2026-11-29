@@ -2,14 +2,14 @@
 // index.html은 온라인일 때 항상 최신 버전을 먼저 가져오고,
 // 오프라인일 때만 캐시를 사용합니다.
 
-const CACHE_VERSION = 'sansanote-v42-field-location-20261129';
+const CACHE_VERSION = 'sansanote-v43-catalog-alignment-20261129';
 
 // 첫 방문에는 작은 앱 셸만 준비합니다. 사진·음악·영상은 사용 시 아래 fetch
 // 핸들러가 캐시하므로 불필요한 다운로드가 첫 화면과 회선을 다투지 않습니다.
 // ./ 와 ./index.html 은 같은 문서이므로 설치 때 한 번만 받습니다.
 const CORE_ASSETS = [
   './scripts/place-identity.js?v=20261027-static',
-  './scripts/temple-covers.js?v=20261027-static',
+  './scripts/temple-covers.js?v=20261129-catalog-alignment',
   './scripts/mountain-covers.js?v=20261027-static',
   './scripts/visit-tips.js?v=20261027-static',
   './',
@@ -20,7 +20,8 @@ const CORE_ASSETS = [
   './scripts/meditation-sounds.js?v=20261112-game-audio',
   './styles/game-viewport.css?v=20261017',
   './styles/wellness.css?v=20261113-separate-rooms',
-  './styles/brand-ui.css?v=20261113-separate-rooms',
+  './styles/brand-ui.css?v=20261129-catalog-alignment',
+  './styles/ui-content.css?v=20261129-catalog-alignment',
   './styles/copy-brand.css?v=20261017',
   './images/brand/wellness/companion-activities-v2.webp',
   './images/brand/wellness/emotion-faces.webp',

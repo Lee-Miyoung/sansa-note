@@ -37,7 +37,7 @@
 #catalogOverlay .catalog-card:has(.catalog-thumb[data-photo-kind=mountain]){grid-template-columns:120px minmax(0,1fr) auto!important;column-gap:14px!important}
 #catalogOverlay .catalog-thumb .has-mountain-art{position:absolute!important;inset:0!important;min-height:0!important;height:100%!important;width:100%!important;aspect-ratio:3/2}
 .has-mountain-art{background:#edf0e4}.has-mountain-art>img{z-index:0!important}.has-mountain-art :is(strong,span){display:none!important}
-@media(max-width:700px){#catalogOverlay .catalog-card:has(.catalog-thumb[data-photo-kind=mountain]){grid-template-columns:96px minmax(0,1fr)!important;grid-template-areas:"thumb copy" "thumb actions"!important;column-gap:12px!important;row-gap:8px!important}#catalogOverlay .catalog-thumb[data-photo-kind=mountain]{width:96px!important;height:64px!important;min-height:64px!important;flex-basis:96px!important}}
+@media(max-width:700px){#catalogOverlay .catalog-card:has(.catalog-thumb[data-photo-kind=mountain]){grid-template-columns:96px minmax(0,1fr) auto!important;column-gap:8px!important}#catalogOverlay .catalog-thumb[data-photo-kind=mountain]{width:96px!important;height:64px!important;min-height:64px!important;flex-basis:96px!important}}
 
 .mountain-art-note{font:12px/1.6 system-ui;color:#746e5d;margin:8px 0!important;text-align:center}
 

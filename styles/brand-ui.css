@@ -82,9 +82,13 @@
 #catalogOverlay .catalog-thumb .place-fallback-status{font-size:0!important;line-height:1!important;padding:3px!important}
 #catalogOverlay .catalog-thumb .place-fallback-status::after{content:'일러스트';font-size:14px;line-height:1.5}
 @media(max-width:430px){
- #catalogOverlay .catalog-card{grid-template-columns:76px minmax(0,1fr)!important;grid-template-areas:'thumb copy' 'thumb actions'!important;gap:8px 12px!important;padding:12px!important}
+ #catalogOverlay .catalog-card{grid-template-columns:76px minmax(0,1fr) auto!important;gap:8px!important;padding:10px!important}
  #catalogOverlay .catalog-thumb{width:76px!important;height:100px!important;min-width:76px!important;min-height:100px!important}
- #catalogOverlay .catalog-actions{justify-content:flex-start!important;width:auto!important;flex-wrap:nowrap!important}
+ #catalogOverlay .catalog-actions .catalog-view-btn{white-space:nowrap;padding-inline:7px!important}
+}
+@media(max-width:360px){
+ #catalogOverlay .catalog-actions{flex-direction:column;align-items:flex-end!important}
+ #catalogOverlay .catalog-actions .catalog-more-menu{top:100%}
 }
 html body #catalogOverlay.show .modal-head{padding:24px 62px 22px 106px!important}
 .overlay:not(#beatLabOverlay):not(#lightboxOverlay) .modal-head>div{min-width:0!important;flex:1 1 auto!important}
