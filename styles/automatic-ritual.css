@@ -128,3 +128,39 @@ html[data-monastery-compact=true] body #dharmaHallOverlay.hall-25d.ritual-timed 
   overscroll-behavior:contain;
  }
 }
+
+/* One offering at the start of guided prayer, set on the floor beside the mat. */
+.ritual-candle {
+ position:absolute;
+ z-index:3;
+ pointer-events:none;
+ inset:auto auto 8% 24%;
+ width:clamp(9px,2vw,15px);
+ height:clamp(18px,4vw,32px);
+ border-radius:3px 3px 2px 2px;
+ background:linear-gradient(90deg,#c48d49,#fde1ab 55%,#b9884a);
+ box-shadow:0 2px 4px #2b1a13a3,0 -9px 32px 10px #ffbb576e;
+}
+.ritual-candle::before {
+ content:'';
+ position:absolute;
+ bottom:100%;
+ left:50%;
+ width:70%;
+ height:65%;
+ border-radius:50% 50% 45% 45%;
+ background:radial-gradient(ellipse at 50% 75%,#fff8d9 15%,#ffd170 55%,#dd7833);
+ transform:translateX(-50%);
+}
+.ritual-candle::after {
+ content:'';
+ position:absolute;
+ inset:auto -40% -2px;
+ height:3px;
+ border-radius:50%;
+ background:#885731;
+}
+#dharmaHallOverlay.hall-25d:not(.ritual-settings) :is(#ritualSoundClock,#ritualVolume,.ritual-volume-row label) {
+ display:none;
+}
+#dharmaHallOverlay.hall-25d .ritual-volume-row { justify-content:flex-end; }

@@ -18,7 +18,13 @@ const { halls } = require('../data/online-sansa.json');
     const caption = page.locator('#hallRecitationCaption');
     for (const hall of halls) {
       await enter(page, hall.id);
+      assert.equal(await page.locator('#hallWelcome .hall-arrival-copy').textContent(), hall.prayerExample);
+      const candle = page.locator('.ritual-candle');
+      assert(!(await candle.isVisible()));
       await page.locator('#hallAutoStart').click();
+      assert(await candle.isVisible());
+      assert(!(await page.locator('#ritualVolume').isVisible()));
+
       await page.clock.fastForward(41000);
       assert(!(await page.locator('#ritualParticipate').isVisible()));
       assert.match(await page.locator('#hallGuide').textContent(), /천천히 절해 보세요/);
@@ -37,6 +43,9 @@ const { halls } = require('../data/online-sansa.json');
       await page.locator('#ritualToggle').click();
       await page.locator('#ritualNext').click();
       assert(!(await caption.isVisible()));
+      assert.equal(await page.locator('#hallGuide').textContent(), hall.prayerExample);
+      assert(await candle.isVisible());
+
       assert.equal(await page.evaluate(() => SansaDharmaHall.media.loop && !SansaDharmaHall.media.paused), false);
       await page.evaluate(() => closeDharmaHall());
     }
