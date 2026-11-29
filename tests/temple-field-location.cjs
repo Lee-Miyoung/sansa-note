@@ -88,7 +88,11 @@ const { route } = require('./atlas-fixtures.cjs');
       destinations = { 'bongeunsa-test': destinations['bongeunsa-test'] };
       localStorage.removeItem('sansaNearbyLastPosition_v3');
       window.nearbyStart = fieldCalls.length;
-      openNearbyTempleFinder();
+    });
+    const entry = page.getByRole('button', { name: '현장 인증과 수호카드 모으기' });
+    await entry.click();
+    assert(await page.getByRole('heading', { name: '현장 인증 · 수호카드 모으기' }).isVisible());
+    await page.evaluate(() => {
       fieldCalls[nearbyStart].ok({
         coords: { latitude: 37.516745, longitude: 127.057, accuracy: 13 },
         timestamp: Date.now()
@@ -104,6 +108,14 @@ const { route } = require('./atlas-fixtures.cjs');
     await page.waitForFunction(() => Object.keys(destinations['bongeunsa-test'].visits).length === 2);
 
     await page.evaluate(() => { closePilgrimageAchievement(); closeDetail(); });
+    await entry.click();
+    await page.locator('#nearbyTempleOverlay').getByRole('button', { name: '수호카드 도감' }).click();
+    assert(await page.locator('#pilgrimCollectionOverlay.show').isVisible());
+    await page.evaluate(() => closePilgrimCollection());
+    await entry.click();
+    await page.getByRole('button', { name: '절 이름으로 찾기' }).click();
+    assert(await page.locator('#catalogOverlay.show').isVisible());
+    await page.evaluate(() => closeCatalogOverlay());
     for (const [mode, query, overlay] of [
       ['temple', '봉은사', '#detailOverlay'],
       ['mountain', '지리산', '#mDetailOverlay']
