@@ -28,6 +28,10 @@ const oldQuick=$('hallQuickStart').onclick;$('hallQuickStart').onclick=()=>{cons
 const oldEntry=$('hallEnterRitual').onclick;$('hallEnterRitual').onclick=()=>{const h=api().experience.hall;if(api().state.session?.kind==='guided'&&h)api().openHall(h,{kind:'free',duration:null});oldEntry();render()};
 const optional=document.createElement('div');optional.id='ritualOptional';optional.innerHTML='<button id="ritualParticipate"></button><button id="ritualAccessible">앉아서 합장으로 참여</button><button id="ritualEditVow">발원문 적기 · 잠시 멈춤</button><button id="ritualVowResume" hidden>작성 마침 · 예불 계속</button><p id="ritualActualActions" role="status"></p>';$('hallCurrent').append(optional);
 let optionalAction='';$('ritualParticipate').onclick=()=>api().perform(optionalAction);$('ritualAccessible').onclick=()=>api().perform('accessible');$('ritualEditVow').onclick=()=>{api().perform('edit-vow');$('ritualVowResume').hidden=false;hall.classList.add('ritual-writing');};$('ritualVowResume').onclick=()=>{hall.classList.remove('ritual-writing');$('ritualVowResume').hidden=true;api().perform('resume')};
+$('hallVow').addEventListener('focus',()=>{
+ const state=api().state;
+ if(state.session?.kind==='guided'&&state.running)api().perform('pause');
+});
 const fmt=n=>{n=Math.max(0,Math.ceil(n||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 let sceneKey='',poseKey='',previousRunning=false;
 const guidedPrompts={
@@ -37,6 +41,7 @@ const guidedPrompts={
  listen:'목탁 소리를 들으며, 숨을 내쉴 때 마음속으로 한 번 읊어 보세요.'
 };
 function render(){if(!hall.classList.contains('show')){window.SansaHallUX.stopAnimation();return}const s=api().state,e=api().experience,h=e.hall,st=e.sequence[s.stage],guided=s.session?.kind==='guided',timed=guided||s.session?.kind==='scheduled',active=timed&&s.seated&&!s.completed;
+ hall.classList.toggle('ritual-vow',s.seated&&!s.completed&&!$('hallVowPanel').hidden);
  hall.dataset.ritualState=s.completed?'completed':!s.seated?'initial':s.running?'playing':'paused';hall.classList.toggle('ritual-timed',active);hall.classList.toggle('ritual-arrival',!s.seated);hall.classList.toggle('ritual-completed',s.completed);hall.classList.toggle('ritual-free',!timed);hall.classList.toggle('ritual-listening',active&&st?.pose==='listen');
  if(!s.running&&previousRunning)window.SansaHallUX.stopAnimation();previousRunning=s.running;
  const supported=['daewung','geungnak','gwanum','munsu','yaksa','jijang'].includes(h?.id);layers.hidden=!supported;originalImage.hidden=supported;

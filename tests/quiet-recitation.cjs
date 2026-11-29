@@ -67,6 +67,26 @@ const { halls } = require('../data/online-sansa.json');
     await page.evaluate(() => closeDharmaHall());
     assert(await page.evaluate(() => SansaDharmaHall.media.paused));
 
+    await page.setViewportSize({ width: 390, height: 680 });
+    await enter(page, 'daewung');
+    await page.locator('#hallAutoStart').click();
+    await page.clock.fastForward(226000);
+    const vow = page.locator('#hallVow');
+    const fitsAboveTransport = () => vow.evaluate(input => {
+      const { top, bottom } = input.getBoundingClientRect();
+      const guide = input.closest('.hall-guidance').getBoundingClientRect();
+      const transport = document.querySelector('.ritual-transport').getBoundingClientRect();
+      return top >= guide.top && bottom <= guide.bottom + 1 && bottom <= transport.top + 1;
+    });
+    assert(await fitsAboveTransport(), 'the full vow input is visible above the transport on mobile');
+    await vow.focus();
+    assert.equal(await page.evaluate(() => SansaDharmaHall.state.running), false);
+    await page.setViewportSize({ width: 390, height: 430 });
+    await vow.fill('나와 이웃의 평안을 발원합니다.');
+    assert(await fitsAboveTransport(), 'the focused editor fits when the keyboard reduces available height');
+    await vow.blur();
+    await page.evaluate(() => closeDharmaHall());
+
     assert.deepEqual(spokenRequests, []);
     assert.deepEqual(errors, []);
     console.log('PASS six halls: caption, soft looping moktak, hands-free, pause and exit; free and scheduled participation without spoken requests');

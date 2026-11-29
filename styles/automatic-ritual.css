@@ -112,3 +112,19 @@ html[data-monastery-compact=true] body #dharmaHallOverlay.hall-25d.ritual-timed 
 }
 #dharmaHallOverlay.ritual-listening #hallStepTexts { padding-right:0; }
 #dharmaHallOverlay.ritual-listening #ritualActualActions { width:auto; font-size:12px; }
+
+
+@media(max-width:700px){
+ html body #dharmaHallOverlay.hall-25d.ritual-vow .modal-body,
+ html[data-monastery-compact=true] body #dharmaHallOverlay.hall-25d.ritual-vow .modal-body{
+  grid-template-rows:minmax(0,1fr) min(290px,74%)!important;
+ }
+ html body #dharmaHallOverlay.hall-25d.ritual-vow:has(#hallVow:focus) .modal-body,
+ html[data-monastery-compact=true] body #dharmaHallOverlay.hall-25d.ritual-vow:has(#hallVow:focus) .modal-body{
+  grid-template-rows:0 minmax(0,1fr)!important;
+ }
+ #dharmaHallOverlay.hall-25d.ritual-vow .hall-guidance{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+ }
+}
