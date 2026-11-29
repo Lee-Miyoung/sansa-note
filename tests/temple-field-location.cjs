@@ -100,6 +100,15 @@ const { route } = require('./atlas-fixtures.cjs');
     });
     const nearby = page.locator('#nearbyTempleBody .nearby-card').filter({ hasText: '봉은사' });
     assert.match(await nearby.locator('.nearby-distance').textContent(), /194m/);
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert(await nearby.evaluate(card => {
+        const actions = card.querySelector('.nearby-card-actions').getBoundingClientRect();
+        const detail = card.querySelector('.nearby-detail-btn').getBoundingClientRect();
+        const verify = card.querySelector('.nearby-verify-btn').getBoundingClientRect();
+        return Math.abs(verify.right - actions.right) < 2 && detail.right < verify.left && verify.height >= 44;
+      }), 'verification button has its own right-aligned touch target at ' + width + 'px');
+    }
     await nearby.getByRole('button', { name: '현장 인증하기' }).click();
     await page.evaluate(() => fieldCalls.at(-2).ok({
       coords: { latitude: 37.516745, longitude: 127.057, accuracy: 13 },

@@ -22545,7 +22545,7 @@ img,picture,svg,canvas{
         <button type="button" data-nav-target="mypage" onclick="goSiteNav('mypage')">마이페이지</button>
       </div>
       <div class="hero-top-actions site-global-nav-actions" aria-label="현장 인증과 지도">
-        <button class="hero-top-action field-auth-action" type="button" aria-label="현장 인증과 수호카드 모으기" onclick="openNearbyTempleFinder()">현장 인증</button>
+        <button class="hero-top-action field-auth-action" type="button" aria-label="현장 인증과 수호카드 모으기" onclick="openNearbyTempleFinder()"><span class="field-pin" aria-hidden="true"></span>현장 인증</button>
         <button class="hero-top-action map-action" type="button" onclick="openMapOverlay()">
           <span class="hta-icon">⌖</span><span>지도</span>
         </button>
@@ -41324,8 +41324,15 @@ body.sansa-catalog-active{
 .nearby-card b{display:block;font-size:14px;color:#37332f}.nearby-card small{display:block;margin-top:3px;font-size:10px;color:#837b70;line-height:1.45}
 .nearby-distance{font-size:12px;font-weight:950;color:#3f6f5e;text-align:right;white-space:nowrap}.nearby-distance em{display:block;font-size:9px;font-style:normal;color:#958b7f;margin-top:2px}
 #catalogList .catalog-card,#masterSearchPanel .master-search-row,.nearby-card{cursor:pointer}
-.nearby-card-actions{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap}.nearby-card-actions button{border:1px solid #d8d0c4;border-radius:999px;background:#fff;padding:7px 11px;font:inherit;font-size:10.5px;font-weight:900;color:#554f47;cursor:pointer}
-.nearby-card-actions button.primary{background:#376b58;border-color:#376b58;color:#fff}.nearby-card-actions button:disabled{opacity:.45;cursor:not-allowed}
+.nearby-card-actions{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nearby-card-actions button{min-height:44px;border:1px solid #d8d0c4;border-radius:12px;background:#fff;padding:7px 11px;font:inherit;font-size:14px;font-weight:750;color:#554f47;cursor:pointer}
+.nearby-card-actions .nearby-verify-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;margin-inline-start:auto;padding-inline:12px;border-color:#315e46;background:linear-gradient(135deg,#38694e,#244d3c);color:#fff9e8;box-shadow:0 2px 5px #21493625;line-height:1.35}
+.nearby-card-actions .nearby-verify-btn:hover{background:#244d3c}
+.nearby-card-actions .nearby-verify-btn:active{box-shadow:inset 0 2px 5px #132e2466}
+.nearby-card-actions button:focus-visible{outline:2px solid #8a6b24;outline-offset:2px}
+.field-pin{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;background:#f1d596;color:#294c38}
+.field-pin::after{content:'';width:7px;height:7px;border:1.5px solid currentColor;border-radius:50% 50% 50% 1px;transform:translateY(-1px) rotate(-45deg)}
+.nearby-card-actions button:disabled{opacity:.45;cursor:not-allowed}
 .nearby-statusbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f6f3ed;font-size:10.5px;line-height:1.55;color:#6f675d}
 .nearby-progress{height:7px;border-radius:999px;background:#e9e5dd;overflow:hidden;margin-top:9px}.nearby-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7aae93,#d5ae58);transition:width .35s ease}
 .nearby-countdown{font-size:27px;font-weight:950;color:#356b58;margin:5px 0 1px;letter-spacing:-.04em}
@@ -41587,7 +41594,7 @@ body.sansa-catalog-active{
     if(!list.length){b.innerHTML='<div class="nearby-statusbox">정확한 위치를 확인한 사찰을 찾지 못했어요. 잠시 후 다시 시도해주세요.</div>';return;}
     b.innerHTML=`<div class="nearby-hero"><div class="nh-kicker">${result.region?escapeHtml(result.region)+' · ':''}가까운 산사 발견</div><h3>${escapeHtml(list[0].d.name)}이(가) 가장 가까워요</h3><p>${pos.__fromCache?'최근 저장된 위치로 찾았어요. ':''}현장 인증하기를 누르면 최신 GPS로 위치를 확인하고 수호카드를 모을 수 있어요.</p></div><div class="nearby-results">${list.map((t,i)=>{
       const canVerify=t.distanceM<=TEMPLE_DETAIL_VERIFY_RADIUS;
-      return `<div class="nearby-card"><div><b>${i===0?'🪷 ':''}${escapeHtml(t.d.name)}</b><small>${escapeHtml(sansaVerifiedTemplePoint(t.d)?.region||t.d.region||'')}</small></div><div class="nearby-distance">${fmtDist(t.distanceM)}</div><div class="nearby-card-actions"><button type="button" class="nearby-detail-btn" onclick="openNearbyTempleDetail('${escapeAttr(t.id)}')">상세보기</button><button type="button" class="primary" onclick="verifyNearbyTempleVisit('${escapeAttr(t.id)}')">${canVerify?'현장 인증하기':'현재 위치로 인증하기'}</button></div></div>`;
+      return `<div class="nearby-card"><div><b>${i===0?'🪷 ':''}${escapeHtml(t.d.name)}</b><small>${escapeHtml(sansaVerifiedTemplePoint(t.d)?.region||t.d.region||'')}</small></div><div class="nearby-distance">${fmtDist(t.distanceM)}</div><div class="nearby-card-actions"><button type="button" class="nearby-detail-btn" onclick="openNearbyTempleDetail('${escapeAttr(t.id)}')">상세보기</button><button type="button" class="primary nearby-verify-btn" onclick="verifyNearbyTempleVisit('${escapeAttr(t.id)}')"><span class="field-pin" aria-hidden="true"></span><span>${canVerify?'현장 인증하기':'현재 위치로 인증하기'}</span></button></div></div>`;
     }).join('')}</div>`;
   }
   window.openNearbyTempleDetail=function(id){closeOverlay();try{openDetail(id);}catch(e){showToast('절 상세를 열지 못했어요.');}};
@@ -42445,7 +42452,7 @@ nav.site-global-nav{height:var(--global-nav-h)!important;box-sizing:border-box!i
 .site-global-nav .site-global-nav-actions{display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;position:relative!important;margin:0!important;padding-left:16px!important;gap:0!important;border-left:1px solid #e0e4d9!important;align-items:center!important;height:32px!important}
 .site-global-nav .site-global-nav-actions :is(.map-action,.field-auth-action){display:inline-flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:42px!important;min-height:42px!important;padding:0 14px!important;border:1px solid #dce3d3!important;border-radius:10px!important;background:#fffdf7!important;box-shadow:none!important;color:#375c45!important;font-size:13px!important;font-weight:650!important;line-height:1.2!important;white-space:nowrap!important}
 .site-global-nav .map-action .hta-icon{display:inline-flex!important;width:22px!important;height:22px!important;background:none!important;color:#628054!important;font-size:18px!important}
-.site-global-nav .site-global-nav-actions .field-auth-action{margin-right:6px!important;min-height:44px!important;background:#e8eee2!important;border-color:#d0ddc9!important;color:#234b39!important;font-weight:800!important}
+.site-global-nav .site-global-nav-actions .field-auth-action{margin-right:6px!important;min-height:44px!important;background:linear-gradient(135deg,#38694e,#244d3c)!important;border-color:#315e46!important;color:#fff9e8!important;font-weight:800!important}
 .site-global-nav button:focus-visible{outline:2px solid #8f9d62!important;outline-offset:-3px!important}
 @media(max-width:700px){
  :root{--global-nav-h:calc(60px + env(safe-area-inset-top,0px))}
