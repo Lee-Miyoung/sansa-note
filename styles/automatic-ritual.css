@@ -111,5 +111,4 @@ html[data-monastery-compact=true] body #dharmaHallOverlay.hall-25d.ritual-timed 
   pointer-events:none;
 }
 #dharmaHallOverlay.ritual-listening #hallStepTexts { padding-right:0; }
-#dharmaHallOverlay.ritual-listening #ritualOptional #ritualParticipate { min-height:44px; }
 #dharmaHallOverlay.ritual-listening #ritualActualActions { width:auto; font-size:12px; }

@@ -17,7 +17,7 @@ const dock=document.createElement('section');dock.className='ritual-transport';d
 hall.querySelector('.modal').append(dock);
 $('ritualPrevious').onclick=()=>api().perform('previous');$('ritualNext').onclick=()=>api().perform('next');$('ritualToggle').onclick=()=>{const s=api().state;if(s.completed)api().perform('restart');else api().perform(s.running?'pause':'resume')};$('ritualRestart').onclick=()=>api().perform('restart');
 $('ritualVolume').oninput=()=>{$('hallVolume').value=$('ritualVolume').value;$('hallVolume').dispatchEvent(new Event('input',{bubbles:true}))};
-$('ritualDetails').onclick=()=>{const options=hall.querySelector('.hall-options');options.open=!options.open;hall.classList.toggle('ritual-settings',options.open);if(options.open)options.scrollIntoView({block:'nearest',behavior:'instant'})};
+$('ritualDetails').onclick=()=>{const options=hall.querySelector('.hall-options');options.open=!options.open;hall.classList.toggle('ritual-settings',options.open);render();if(options.open)options.scrollIntoView({block:'nearest',behavior:'instant'})};
 const auto=document.createElement('button');auto.id='hallAutoStart';auto.type='button';auto.innerHTML='<b>자동 예불 시작</b><small>5분 · 합장과 삼배, 마음속 염송과 발원</small>';
 $('hallWelcome').querySelector('h3').textContent='이제, 부처님 앞에 앉습니다';$('hallWelcome').querySelector('.hall-arrival-copy').textContent='처음이라면 5분 자동 예불을 추천해요. 한 번 시작하면 마무리까지 안내합니다.';
 $('hallEnterRitual').before(auto);$('hallEnterRitual').innerHTML='<span>자유 기도 시작 · 종소리와 함께</span><small>시간에 얽매이지 않고 내 속도로</small>';
@@ -29,7 +29,13 @@ const oldEntry=$('hallEnterRitual').onclick;$('hallEnterRitual').onclick=()=>{co
 const optional=document.createElement('div');optional.id='ritualOptional';optional.innerHTML='<button id="ritualParticipate"></button><button id="ritualAccessible">앉아서 합장으로 참여</button><button id="ritualEditVow">발원문 적기 · 잠시 멈춤</button><button id="ritualVowResume" hidden>작성 마침 · 예불 계속</button><p id="ritualActualActions" role="status"></p>';$('hallCurrent').append(optional);
 let optionalAction='';$('ritualParticipate').onclick=()=>api().perform(optionalAction);$('ritualAccessible').onclick=()=>api().perform('accessible');$('ritualEditVow').onclick=()=>{api().perform('edit-vow');$('ritualVowResume').hidden=false;hall.classList.add('ritual-writing');};$('ritualVowResume').onclick=()=>{hall.classList.remove('ritual-writing');$('ritualVowResume').hidden=true;api().perform('resume')};
 const fmt=n=>{n=Math.max(0,Math.ceil(n||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
-let sceneKey='',poseKey='',previousRunning=false,lastRecitationCount=0;
+let sceneKey='',poseKey='',previousRunning=false;
+const guidedPrompts={
+ sit:'두 손바닥을 가슴 앞에서 모으고 잠시 고개를 숙여 보세요.',
+ breathe:'어깨의 힘을 빼고 편안히 숨을 들이쉬고 내쉬어 보세요.',
+ bow:'무념스님의 동작에 맞춰 천천히 절해 보세요. 앉은 채 합장으로 함께해도 좋습니다.',
+ listen:'목탁 소리를 들으며, 숨을 내쉴 때 마음속으로 한 번 읊어 보세요.'
+};
 function render(){if(!hall.classList.contains('show')){window.SansaHallUX.stopAnimation();return}const s=api().state,e=api().experience,h=e.hall,st=e.sequence[s.stage],guided=s.session?.kind==='guided',timed=guided||s.session?.kind==='scheduled',active=timed&&s.seated&&!s.completed;
  hall.dataset.ritualState=s.completed?'completed':!s.seated?'initial':s.running?'playing':'paused';hall.classList.toggle('ritual-timed',active);hall.classList.toggle('ritual-arrival',!s.seated);hall.classList.toggle('ritual-completed',s.completed);hall.classList.toggle('ritual-free',!timed);hall.classList.toggle('ritual-listening',active&&st?.pose==='listen');
  if(!s.running&&previousRunning)window.SansaHallUX.stopAnimation();previousRunning=s.running;
@@ -45,17 +51,12 @@ function render(){if(!hall.classList.contains('show')){window.SansaHallUX.stopAn
  const phrase=h?.recitation?.phrase||h?.invocation||h?.deity||'';
  caption.hidden=!reciting||!phrase;
  if(caption.textContent!==phrase)caption.textContent=phrase;
- if(reciting&&e.recitationCount>lastRecitationCount&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  caption.getAnimations().forEach(animation=>animation.cancel());
-  caption.animate([{backgroundColor:'#3d604b'},{backgroundColor:'#251f17e8'}],{duration:850,easing:'ease-out'});
- }
- lastRecitationCount=e.recitationCount;
  const track=e.activeTrack,ai=track?.id.startsWith('recitation-');$('ritualSoundName').textContent=reciting?(track?'잔잔한 목탁 · 마음속 염송':'마음속 염송 · 무음'):track?track.title+(ai&&!track.title.includes('AI')?' · AI 합성 음성':track.kind==='chant'?' · 실제 현장 녹음':''):'현재 음원: 무음';
  $('ritualSoundClock').textContent=track?fmt(api().media.currentTime)+' / '+fmt(Number.isFinite(api().media.duration)?api().media.duration:track.duration):'';
  $('ritualSoundState').textContent=$('hallAudioStatus').textContent+(!reciting&&track&&st?.pose==='listen'&&!st.repeat?' · 한 번 듣고 남은 시간은 고요히 머뭅니다.':track&&st?.repeat?' · 관리자 설정에 따라 반복합니다.':'');
- optional.hidden=!active||(!guided&&!reciting);
- if(active&&(guided||reciting)){$('hallWelcome').hidden=true;$('hallCurrent').hidden=false;$('hallNowAction').textContent=st.pose==='bow'?'무념스님의 동작을 따라 하거나, 앉아서 합장해도 괜찮습니다.':'버튼을 누르지 않아도 다음 단계로 이어집니다.';$('hallGuide').textContent=reciting?'자막을 따라 천천히 읊고, 한 번 마칠 때마다 눌러 주세요.':st.pose==='vow'?h.vow:st.guide;$('hallGuide').hidden=false;
-  const m={sit:['합장으로 함께했어요','gassho'],breathe:['숨을 고르고 있어요','breath'],bow:[s.three>=3?'직접 삼배 3회 확인':`절을 마쳤어요 · ${s.three}/3`,'bow'],listen:['마음속으로 한 번 읊었어요','recite'],vow:['마음속으로 발원했어요','vow']};const choice=m[st.pose];$('ritualParticipate').hidden=!choice;$('ritualParticipate').textContent=choice?.[0]||'';optionalAction=choice?.[1]||'';$('ritualParticipate').disabled=reciting&&!!s.session?.cancelled||st.pose==='bow'&&s.three>=3;$('ritualAccessible').hidden=st.pose!=='bow';$('ritualAccessible').disabled=s.three>=3;$('ritualEditVow').hidden=st.pose!=='vow';const feedback=reciting?(e.recitationCount?'마음속 염송 '+e.recitationCount+'회':''):`직접 참여 · 합장 ${s.gassho}회 · 삼배 ${s.three}/3 · 명호 ${e.recitationCount}회`;if($('ritualActualActions').textContent!==feedback)$('ritualActualActions').textContent=feedback;
+ optional.hidden=!active||!guided||reciting||!hall.classList.contains('ritual-settings');
+ if(active&&(guided||reciting)){$('hallWelcome').hidden=true;$('hallCurrent').hidden=false;$('hallNowAction').textContent=st.pose==='bow'?'무념스님의 동작을 따라 하거나, 앉아서 합장해도 괜찮습니다.':'버튼을 누르지 않아도 다음 단계로 이어집니다.';$('hallGuide').textContent=st.pose==='vow'?h.vow:guidedPrompts[st.pose]||st.guide;$('hallGuide').hidden=false;
+  const m={sit:['합장으로 함께했어요','gassho'],breathe:['숨을 고르고 있어요','breath'],bow:[s.three>=3?'직접 삼배 3회 확인':`절을 마쳤어요 · ${s.three}/3`,'bow'],vow:['마음속으로 발원했어요','vow']};const choice=m[st.pose];$('ritualParticipate').hidden=!choice;$('ritualParticipate').textContent=choice?.[0]||'';optionalAction=choice?.[1]||'';$('ritualParticipate').disabled=st.pose==='bow'&&s.three>=3;$('ritualAccessible').hidden=st.pose!=='bow';$('ritualAccessible').disabled=s.three>=3;$('ritualEditVow').hidden=st.pose!=='vow';const feedback=`직접 참여 · 합장 ${s.gassho}회 · 삼배 ${s.three}/3`;if($('ritualActualActions').textContent!==feedback)$('ritualActualActions').textContent=feedback;
  }
  // Three demonstrations use separate upright/kneeling/prostrate frames, never rotation or counting.
  if(active&&s.running&&st?.pose==='bow'){const duration=st.end-st.start,part=Math.min(2,Math.floor((s.elapsed-(st.motionAt??st.start))/Math.max(1,duration/3))),key=e.serial+':'+s.stage+':'+part;if(part>=0&&poseKey!==key){poseKey=key;window.SansaHallUX.animateBow();}}

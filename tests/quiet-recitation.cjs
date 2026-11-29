@@ -19,17 +19,18 @@ const { halls } = require('../data/online-sansa.json');
     for (const hall of halls) {
       await enter(page, hall.id);
       await page.locator('#hallAutoStart').click();
-      await page.clock.fastForward(101000);
+      await page.clock.fastForward(41000);
+      assert(!(await page.locator('#ritualParticipate').isVisible()));
+      assert.match(await page.locator('#hallGuide').textContent(), /천천히 절해 보세요/);
+      await page.clock.fastForward(60000);
       await page.waitForFunction(() => SansaDharmaHall.experience.activeTrack?.id === 'moktak' && !SansaDharmaHall.media.paused);
       assert.equal(await caption.textContent(), hall.recitation.phrase);
       assert(await caption.isVisible());
       assert.deepEqual(await page.evaluate(() => ({
         loop: SansaDharmaHall.media.loop,
-        volume: SansaDharmaHall.media.volume < 0.15,
-        count: SansaDharmaHall.experience.recitationCount
-      })), { loop: true, volume: true, count: 0 });
-      await page.locator('#ritualParticipate').click();
-      assert.match(await page.locator('#ritualActualActions').textContent(), /마음속 염송 1회/);
+        volume: SansaDharmaHall.media.volume < 0.15
+      })), { loop: true, volume: true });
+      assert(!(await page.locator('#ritualParticipate').isVisible()));
       await page.locator('#ritualToggle').click();
       assert(await page.evaluate(() => SansaDharmaHall.media.paused));
       assert(await caption.isVisible());
@@ -52,10 +53,8 @@ const { halls } = require('../data/online-sansa.json');
     });
     await page.waitForFunction(() => SansaDharmaHall.experience.activeTrack?.id === 'moktak');
     await page.locator('#hallPrimaryAction').click();
-    assert.equal(await page.evaluate(() => SansaDharmaHall.experience.recitationCount), 1);
-    await page.locator('#hallSecondaryAction').click();
     assert(!(await caption.isVisible()));
-    assert.equal(await page.evaluate(() => SansaDharmaHall.experience.stepResults.listen), 'done');
+    assert.equal(await page.evaluate(() => SansaDharmaHall.experience.freeStep), 4);
     await page.evaluate(() => closeDharmaHall());
 
     await page.evaluate(() => {
@@ -64,14 +63,13 @@ const { halls } = require('../data/online-sansa.json');
     });
     assert(await caption.isVisible());
     await page.waitForFunction(() => SansaDharmaHall.experience.activeTrack?.id === 'moktak');
-    await page.locator('#ritualParticipate').click();
-    assert.equal(await page.evaluate(() => SansaDharmaHall.experience.recitationCount), 1);
+    assert(!(await page.locator('#ritualParticipate').isVisible()));
     await page.evaluate(() => closeDharmaHall());
     assert(await page.evaluate(() => SansaDharmaHall.media.paused));
 
     assert.deepEqual(spokenRequests, []);
     assert.deepEqual(errors, []);
-    console.log('PASS six halls: caption, soft looping moktak, direct count, pause and exit; free and scheduled participation without spoken requests');
+    console.log('PASS six halls: caption, soft looping moktak, hands-free, pause and exit; free and scheduled participation without spoken requests');
   } finally {
     await browser.close();
   }
