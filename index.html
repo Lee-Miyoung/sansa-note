@@ -30932,7 +30932,7 @@ function updateHero108Journey(){
         const no=String(item.number||idx+1).padStart(3,'0');
         const pos=cls[idx]||'preview-right';
         const label=escapeHtml(item.name||'수호카드');
-        return `<span class="journey-mini-card ${pos}"><span class="journey-mini-card-fallback"><b>${no}</b><strong>${label}</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/${no}.png?v=20261124guardian1" alt="${label} 수호카드" loading="eager" decoding="async" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></span>`;
+        return `<span class="journey-mini-card ${pos}"><span class="journey-mini-card-fallback"><b>${no}</b><strong>${label}</strong><small>LOTUS GUARDIAN</small></span><img src="./images/lotus-cards/${no}.png?v=20261130guardian2" alt="${label} 수호카드" loading="eager" decoding="async" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'"></span>`;
       }).join('');
     }
   }catch(e){console.warn('updateHero108Journey failed',e);}
@@ -37440,7 +37440,7 @@ function renderPilgrimRewardPreview(d){
     : (visited?'현장 인증하면 컬러로 열려요':'마지막은 현장 인증');
 
   const img=file
-    ? `<img src="./images/lotus-cards/${escapeAttr(file)}?v=20261124guardian1" alt="${escapeAttr(d.name)} 수호카드" onerror="this.style.display='none'">`
+    ? `<img src="./images/lotus-cards/${escapeAttr(file)}?v=20261130guardian2" alt="${escapeAttr(d.name)} 수호카드" onerror="this.style.display='none'">`
     : `<span style="font-size:24px">🎴</span>`;
 
   const statusText=verifyCount
@@ -40524,7 +40524,7 @@ document.getElementById('todayTriviaOverlay')?.addEventListener('click',function
   function cardImage(item,mode){
     if(!item.asset || GUARDIAN_PENDING_REPLACEMENT.has(item.number)) return shadowArt(mode==='visited');
     const cls=mode==='visited'?'guardian-card-image guardian-gray':'guardian-card-image';
-    return `<img class="${cls}" src="./images/lotus-cards/${item.asset.file}?v=20261124guardian1" alt="${escapeAttr(item.name)} 연꽃 수호 카드" loading="lazy" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='./images/lotus-cards/${item.asset.file}?retry=20261124guardian1retry';return;}this.onerror=null;this.style.display='none';this.parentElement.classList.add('guardian-missing-image');this.parentElement.insertAdjacentHTML('beforeend','<div class=guardian-shadow-card><span class=guardian-shadow-monk></span><span class=guardian-shadow-lotus>🪷</span><span class=guardian-lock-mini>🔒</span></div>')">`;
+    return `<img class="${cls}" src="./images/lotus-cards/${item.asset.file}?v=20261130guardian2" alt="${escapeAttr(item.name)} 연꽃 수호 카드" loading="lazy" decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='./images/lotus-cards/${item.asset.file}?retry=20261130guardian2retry';return;}this.onerror=null;this.style.display='none';this.parentElement.classList.add('guardian-missing-image');this.parentElement.insertAdjacentHTML('beforeend','<div class=guardian-shadow-card><span class=guardian-shadow-monk></span><span class=guardian-shadow-lotus>🪷</span><span class=guardian-lock-mini>🔒</span></div>')">`;
   }
   function shadowArt(visited){
     return `<div class="guardian-shadow-card ${visited?'visited-shadow':''}" aria-hidden="true"><span class="guardian-shadow-monk"></span><span class="guardian-shadow-lotus">🪷</span>${visited?'':'<span class="guardian-lock-mini">🔒</span>'}</div>`;
